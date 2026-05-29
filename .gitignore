@@ -1,5 +1,48 @@
-.venv/
+# Python / Backend
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+backend/.pytest_cache/
+backend/__pycache__/
+.venv/
+venv/
+ENV/
+env/
 .env
+.env.*
+!.env.example
+*.log
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+frontend/build/
+.next/
+frontend/.next/
+.nuxt/
+frontend/.nuxt/
+out/
+frontend/out/
+.docusaurus/
+.cache/
+.parcel-cache/
+
+# IDEs and System files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Agent/Environment tools
 .agents/
+.gemini/
