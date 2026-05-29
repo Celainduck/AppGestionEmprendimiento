@@ -8,7 +8,7 @@ import uuid
 # The following import is expected to fail because the app does not exist yet.
 # ==============================================================================
 try:
-    from app.main import app
+    from src.main import app
 except ModuleNotFoundError:
     # We define a dummy object so pytest can collect the test functions even if 
     # the module is missing, allowing it to fail cleanly at runtime rather than 
@@ -20,8 +20,18 @@ except ModuleNotFoundError:
 @pytest.fixture
 def client():
     """Fixture for FastAPI TestClient."""
-    from app.main import app
+    from src.main import app
     return TestClient(app)
+
+@pytest.fixture(autouse=True)
+def clean_db():
+    """Autouse fixture to reset DB state between tests."""
+    try:
+        from src.db import reset_db
+        reset_db()
+    except ImportError:
+        pass
+    yield
 
 
 # ==============================================================================

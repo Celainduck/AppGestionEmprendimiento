@@ -3,15 +3,25 @@ from fastapi.testclient import TestClient
 from decimal import Decimal
 
 try:
-    from app.main import app
+    from src.main import app
 except ModuleNotFoundError:
     pass
 
 @pytest.fixture
 def client():
     """Fixture for FastAPI TestClient."""
-    from app.main import app
+    from src.main import app
     return TestClient(app)
+
+@pytest.fixture(autouse=True)
+def clean_db():
+    """Autouse fixture to reset DB state between tests."""
+    try:
+        from src.db import reset_db
+        reset_db()
+    except ImportError:
+        pass
+    yield
 
 
 # ==============================================================================
